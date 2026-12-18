@@ -1,0 +1,2 @@
+# VueTorrent-adapter
+LazyCat adapter for vuetorrent/vuetorrent (Cloner c6e873767bb7076767e5a8ad285519e8a0c1fae8a31bf4d57b61a433968bc3bd)
