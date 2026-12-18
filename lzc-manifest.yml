@@ -1,79 +1,80 @@
 application:
-    background_task: true
-    health_check:
-        test_url: http://web:8080/
-    injects:
-        - auth_required: true
-          do:
-            - src: file:///lzcapp/pkg/content/lazycat-injects/file-bridge.js
-          id: lazycat-file-bridge
-          "on": request
-          when:
-            - /__lazycat_file_bridge/*
-        - auth_required: true
-          do:
-            - src: file:///lzcapp/pkg/content/lazycat-injects/file-chooser-csp-relax.js
-          id: open-save-chooser-csp-relax
-          "on": response
-          when:
-            - /*
-        - auth_required: true
-          do:
-            - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
-          id: open-save-chooser
-          "on": browser
-          unless:
-            - /api/*
-            - /_lzc/*
-            - /__lazycat_file_bridge/*
-          when:
-            - /*
-        - auth_required: true
-          do:
-            - src: file:///lzcapp/pkg/content/lazycat-injects/file-chooser-modal-guard.js
-          id: open-save-chooser-modal-guard
-          "on": browser
-          unless:
-            - /api/*
-            - /_lzc/*
-            - /__lazycat_file_bridge/*
-          when:
-            - /*
-        - auth_required: true
-          do:
-            - params:
-                autoSubmit: true
-                password: '{{ stable_secret "qbt_admin_password" | sha256sum }}'
-                requireUser: true
-                retryCount: 25
-                retryIntervalMs: 300
-                submitDelayMs: 250
-                submitMode: requestSubmit
-                user: admin
-              src: builtin://simple-inject-password
-          id: login-autofill
-          "on": browser
-          when:
-            - /
-            - /index.html
-    multi_instance: true
-    routes:
-        - /=http://web:8080
-    subdomain: vuetorrent
+  background_task: true
+  health_check:
+    test_url: http://web:8080/
+  injects:
+    - auth_required: true
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/file-bridge.js
+      id: lazycat-file-bridge
+      "on": request
+      when:
+        - /__lazycat_file_bridge/*
+    - auth_required: true
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/file-chooser-csp-relax.js
+      id: open-save-chooser-csp-relax
+      "on": response
+      when:
+        - /*
+    - auth_required: true
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+      id: open-save-chooser
+      "on": browser
+      unless:
+        - /api/*
+        - /_lzc/*
+        - /__lazycat_file_bridge/*
+      when:
+        - /*
+    - auth_required: true
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/file-chooser-modal-guard.js
+      id: open-save-chooser-modal-guard
+      "on": browser
+      unless:
+        - /api/*
+        - /_lzc/*
+        - /__lazycat_file_bridge/*
+      when:
+        - /*
+    - auth_required: true
+      do:
+        - params:
+            autoSubmit: true
+            password: '{{ stable_secret "qbt_admin_password" | sha256sum }}'
+            requireUser: true
+            retryCount: 25
+            retryIntervalMs: 300
+            submitDelayMs: 250
+            submitMode: requestSubmit
+            user: admin
+          src: builtin://simple-inject-password
+      id: login-autofill
+      "on": browser
+      when:
+        - /
+        - /index.html
+  multi_instance: true
+  routes:
+    - /=http://web:8080
+  subdomain: vuetorrent
 services:
-    web:
-        binds:
-            - /lzcapp/var/config:/config
-            - /lzcapp/documents/{{ .S.DeployUID }}/Downloads:/downloads
-        environment:
-            - PUID=0
-            - PGID=0
-            - TZ=Asia/Shanghai
-            - UMASK_SET=022
-            - WEBUI_PORT=8080
-            - QBT_INIT_PASSWORD={{ stable_secret "qbt_admin_password" | sha256sum }}
-        image: embed:web@sha256:eb47702378b9d5c060b5a0cc5a647d4579dde6979bb83697cf2c08d6121a5265
-        user: "0:0"
+  web:
+    binds:
+      - /lzcapp/var/config:/config
+      - /lzcapp/documents/{{ .S.DeployUID }}/Downloads:/downloads
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Asia/Shanghai
+      - UMASK_SET=022
+      - WEBUI_PORT=8080
+      - QBT_INIT_PASSWORD={{ stable_secret "qbt_admin_password" | sha256sum }}
+    # upstream: ttl.sh/cloner-cloud-lazycat-app-vuetorrent-4.6.2-3c0a90adf705:24h@sha256:634598939a2ab78d0d10d0bc484ee760f843f61b65d3e08e0e0250ca25782ae5
+    image: registry.lazycat.cloud/peter/cloner-cloud-lazycat-app-vuetorrent-4.6.2-3c0a90adf705:20761b04ed76f56d
+    user: "0:0"
 usage: |
-    首次打开已通过懒猫安全注入自动配置并登录 VueTorrent（默认用户名 admin，初始访问密码由微服确定性密钥自动生成并携带，登录后可在设置中修改密码）。
-    配置数据保存在 /lzcapp/var/config；下载文件直接保存到当前用户的懒猫网盘 Downloads 目录（/lzcapp/documents/<用户>/Downloads）。
+  首次打开已通过懒猫安全注入自动配置并登录 VueTorrent（默认用户名 admin，初始访问密码由微服确定性密钥自动生成并携带，登录后可在设置中修改密码）。
+  配置数据保存在 /lzcapp/var/config；下载文件直接保存到当前用户的懒猫网盘 Downloads 目录（/lzcapp/documents/<用户>/Downloads）。
