@@ -54,8 +54,8 @@ services:
       - TZ=Asia/Shanghai
       - UMASK_SET=022
       - WEBUI_PORT=8080
-    # upstream: ttl.sh/cloner-cloud-lazycat-app-vuetorrent-4.6.2-3c0a90adf705:24h@sha256:634598939a2ab78d0d10d0bc484ee760f843f61b65d3e08e0e0250ca25782ae5
-    image: registry.lazycat.cloud/peter/cloner-cloud-lazycat-app-vuetorrent-4.6.2-3c0a90adf705:20761b04ed76f56d
+    # upstream: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.3-12f4375fb6aa@sha256:f9ab4d7493f592b70cbfe53462c8bd978ef4afa5350d45fcc4776d70af60ab45
+    image: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:fa39e1e08b996cb4
     user: "0:0"
 usage: |
   应用访问已由懒猫微服网关登录统一保护，并默认对容器内网反代网段启用免密白名单；新装与升级用户打开即可直接进入 VueTorrent 主界面，无需二次输入密码，也不会因自动填表失败触发 IP 封禁。
