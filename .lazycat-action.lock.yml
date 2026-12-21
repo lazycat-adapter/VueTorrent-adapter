@@ -57,7 +57,8 @@ reviews:
       fingerprint: sha256:3c0a90adf7056ce652d9ee94ada250f8cf829ace9ecce949db11ec839c459d2e
       application_version: 4.6.2
       lpk_sha256: 5ee92788b74173f1650cbb9a32b87f008930b878e81f45e3fbaf1384b9f8c7df
-      status: waiting
+      status: rejected
+      reason: 补全密码失败会导致IP被封禁
       created_at: 2026-12-18T07:43:02.173Z
       submitted_at: 2026-12-18T07:43:02.344023292Z
-      checked_at: 2026-12-18T07:43:02.344023993Z
+      checked_at: 2026-12-21T06:02:32.089504246Z
