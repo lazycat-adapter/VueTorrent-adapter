@@ -11,8 +11,6 @@ fi
 mkdir -p /downloads/incomplete 2>/dev/null || true
 
 /usr/bin/python3 - "${CONF_FILE}" <<'PY'
-import base64
-import hashlib
 import os
 import sys
 
@@ -22,15 +20,6 @@ if os.path.exists(conf_path):
         lines = f.read().splitlines()
 else:
     lines = []
-
-init_pw = os.environ.get("QBT_INIT_PASSWORD", "").strip()
-
-def make_pbkdf2_value(pw: str) -> str:
-    salt = os.urandom(16)
-    digest = hashlib.pbkdf2_hmac("sha512", pw.encode("utf-8"), salt, 100000, 64)
-    b64_salt = base64.b64encode(salt).decode("ascii")
-    b64_digest = base64.b64encode(digest).decode("ascii")
-    return f'"@ByteArray({b64_salt}:{b64_digest})"'
 
 # Parse INI lines preserving sections, comments, and exact @Variant escapes.
 sections = []
@@ -47,13 +36,6 @@ for line in lines:
 sections.append([current_name, current_lines])
 
 section_names = {name for name, _ in sections if name is not None}
-has_password = any(
-    line.split("=", 1)[0].strip() in ("Password_PBKDF2", "WebUI\\Password_PBKDF2")
-    and line.split("=", 1)[1].strip() != ""
-    for _, sec_lines in sections
-    for line in sec_lines
-    if "=" in line and not line.strip().startswith("#") and not line.strip().startswith(";")
-)
 
 def upsert(sec_name: str, kv: dict):
     target = None
@@ -90,16 +72,19 @@ def get_val(sec_name: str, key: str) -> str:
                         return v.strip()
     return ""
 
+proxy_whitelist = "127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, ::1/128, fc00::/7, fe80::/10"
+
 if "WebUI" in section_names:
     webui_updates = {
         "Address": "*",
         "AlternativeUIEnabled": "true",
+        "AuthSubnetWhitelist": proxy_whitelist,
+        "AuthSubnetWhitelistEnabled": "true",
         "HostHeaderValidation": "false",
+        "LocalHostAuth": "false",
         "RootFolder": "/vuetorrent",
         "ServerDomains": "*",
     }
-    if not has_password and init_pw:
-        webui_updates["Password_PBKDF2"] = make_pbkdf2_value(init_pw)
     upsert("WebUI", webui_updates)
 
     if "BitTorrent" in section_names:
@@ -116,7 +101,10 @@ else:
     pref_updates = {
         "WebUI\\Address": "*",
         "WebUI\\AlternativeUIEnabled": "true",
+        "WebUI\\AuthSubnetWhitelist": proxy_whitelist,
+        "WebUI\\AuthSubnetWhitelistEnabled": "true",
         "WebUI\\HostHeaderValidation": "false",
+        "WebUI\\LocalHostAuth": "false",
         "WebUI\\RootFolder": "/vuetorrent",
         "WebUI\\ServerDomains": "*",
     }
@@ -126,8 +114,6 @@ else:
         pref_updates["Downloads\\SavePath"] = "/downloads/"
     if not cur_temp.startswith("/downloads"):
         pref_updates["Downloads\\TempPath"] = "/downloads/incomplete/"
-    if not has_password and init_pw:
-        pref_updates["WebUI\\Password_PBKDF2"] = make_pbkdf2_value(init_pw)
     upsert("Preferences", pref_updates)
 
 out_lines = []

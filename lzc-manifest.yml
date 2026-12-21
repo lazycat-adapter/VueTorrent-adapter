@@ -39,23 +39,6 @@ application:
         - /__lazycat_file_bridge/*
       when:
         - /*
-    - auth_required: true
-      do:
-        - params:
-            autoSubmit: true
-            password: '{{ stable_secret "qbt_admin_password" | sha256sum }}'
-            requireUser: true
-            retryCount: 25
-            retryIntervalMs: 300
-            submitDelayMs: 250
-            submitMode: requestSubmit
-            user: admin
-          src: builtin://simple-inject-password
-      id: login-autofill
-      "on": browser
-      when:
-        - /
-        - /index.html
   multi_instance: true
   routes:
     - /=http://web:8080
@@ -71,10 +54,9 @@ services:
       - TZ=Asia/Shanghai
       - UMASK_SET=022
       - WEBUI_PORT=8080
-      - QBT_INIT_PASSWORD={{ stable_secret "qbt_admin_password" | sha256sum }}
     # upstream: ttl.sh/cloner-cloud-lazycat-app-vuetorrent-4.6.2-3c0a90adf705:24h@sha256:634598939a2ab78d0d10d0bc484ee760f843f61b65d3e08e0e0250ca25782ae5
     image: registry.lazycat.cloud/peter/cloner-cloud-lazycat-app-vuetorrent-4.6.2-3c0a90adf705:20761b04ed76f56d
     user: "0:0"
 usage: |
-  首次打开已通过懒猫安全注入自动配置并登录 VueTorrent（默认用户名 admin，初始访问密码由微服确定性密钥自动生成并携带，登录后可在设置中修改密码）。
+  应用访问已由懒猫微服网关登录统一保护，并默认对容器内网反代网段启用免密白名单；新装与升级用户打开即可直接进入 VueTorrent 主界面，无需二次输入密码，也不会因自动填表失败触发 IP 封禁。
   配置数据保存在 /lzcapp/var/config；下载文件直接保存到当前用户的懒猫网盘 Downloads 目录（/lzcapp/documents/<用户>/Downloads）。
