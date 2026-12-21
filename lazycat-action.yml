@@ -5,9 +5,9 @@ build:
             dockerfile="$LAZYCAT_SOURCE_DIR/Dockerfile"
             if [ -d image ]; then rm -rf "$LAZYCAT_SOURCE_DIR/.cloner-image" && mkdir -p "$LAZYCAT_SOURCE_DIR/.cloner-image" && cp -R image/. "$LAZYCAT_SOURCE_DIR/.cloner-image/"; fi
             if [ -f image/Dockerfile ]; then mkdir -p "$LAZYCAT_SOURCE_DIR/.cloner-image" && cp image/Dockerfile "$LAZYCAT_SOURCE_DIR/.cloner-image/Dockerfile" && dockerfile="$LAZYCAT_SOURCE_DIR/.cloner-image/Dockerfile"; fi
-            docker buildx build --platform "$LAZYCAT_TARGET_PLATFORM" --provenance=false --sbom=false --label "org.opencontainers.image.revision=${LAZYCAT_SOURCE_REVISION}" --tag "$LAZYCAT_OUTPUT_IMAGE" --push -f "$dockerfile" "$LAZYCAT_SOURCE_DIR"
+            docker buildx build --platform "$LAZYCAT_TARGET_PLATFORM" --provenance=false --sbom=false --label "org.opencontainers.image.revision=${LAZYCAT_SOURCE_REVISION}" --label "org.opencontainers.image.source=https://github.com/lazycat-adapter/vue-torrent-adapter" --tag "$LAZYCAT_OUTPUT_IMAGE" --push -f "$dockerfile" "$LAZYCAT_SOURCE_DIR"
         mode: command
-        output_image: ttl.sh/cloner-cloud-lazycat-app-vuetorrent-{version}-{fingerprint}:24h
+        output_image: ghcr.io/lazycat-adapter/vue-torrent-adapter:{version}-{fingerprint}
     run_buildscript: false
     toolchains:
         - kind: docker
