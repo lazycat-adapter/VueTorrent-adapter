@@ -1,51 +1,43 @@
 version: 2
 source:
     kind: git
-    version: 2.39.0
-    ref: refs/tags/v2.39.0
-    revision: 93975525a40dfb2ff389f4cf9a86bd5ae8a20677
-    tag: v2.39.0
-fingerprint: sha256:12f4375fb6aae231f78daf81af16868dfa1f381e41028974676af77ebf0981d0
-status: submitted
+    version: 2.40.0
+    ref: refs/tags/v2.40.0
+    revision: 355eafaa888d8bc88cb3da38079c4f6cfd9bfe5b
+    tag: v2.40.0
+fingerprint: sha256:f9be3157010964ba2e48b478771bd8153adfaa1c724ccb78b84b7e6281ff5703
+status: packaged
 images:
     - id: web
-      source_ref: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.3-12f4375fb6aa@sha256:f9ab4d7493f592b70cbfe53462c8bd978ef4afa5350d45fcc4776d70af60ab45
-      source_digest: sha256:f9ab4d7493f592b70cbfe53462c8bd978ef4afa5350d45fcc4776d70af60ab45
-      runtime_ref: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:fa39e1e08b996cb4
+      source_ref: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.4-f9be31570109@sha256:42f3e105ced4c181a5f8b2a0378aa1ed00c52f62431551a6cb9ed2140dfcc2b3
+      source_digest: sha256:42f3e105ced4c181a5f8b2a0378aa1ed00c52f62431551a6cb9ed2140dfcc2b3
+      runtime_ref: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:e67a05f5ce36bb8f
 application:
     package: cloud.lazycat.app.vuetorrent
-    version: 4.6.3
-    lpk_sha256: df03bb8243b83e5f6382302e81f9e2d9af95076f3eff9e79d5054b131af768c5
+    version: 4.6.4
+    lpk_sha256: 52c0d8ba0144c3c19b271607401092e93b3667603e6077d92a00714dd305787e
     changelog: |-
-        Upstream 4.6.3
-        ## [2.39.0](https://github.com/VueTorrent/VueTorrent/compare/v2.38.0...v2.39.0) (2026-12-16)
+        Upstream 4.6.4
+        ## [2.40.0](https://github.com/VueTorrent/VueTorrent/compare/v2.39.0...v2.40.0) (2026-12-21)
 
 
         ### Features
 
-        * **add/preview:** scroll long file names ([#3065](https://github.com/VueTorrent/VueTorrent/issues/3065)) ([9003bec](https://github.com/VueTorrent/VueTorrent/commit/9003becc09cf08c162ed41556f30011915a1db30))
-        * **AddTorrentDialog:** Preview torrent content before adding ([#3052](https://github.com/VueTorrent/VueTorrent/issues/3052)) ([f1a4ec3](https://github.com/VueTorrent/VueTorrent/commit/f1a4ec3f06d9a6dfb8fde8ff0c5e717b5d5d9fbe))
-        * allow sort-only quick filters ([#3038](https://github.com/VueTorrent/VueTorrent/issues/3038)) ([8642337](https://github.com/VueTorrent/VueTorrent/commit/86423375ed713ec8301d817b46289f02a81afb7d))
-        * **filters:** add qBittorrent 5.2 tracker status filters ([#3054](https://github.com/VueTorrent/VueTorrent/issues/3054)) ([1b2ae33](https://github.com/VueTorrent/VueTorrent/commit/1b2ae333ede25882adf19b69a72448bd66bf3ab7))
-        * server file explorer ([#3056](https://github.com/VueTorrent/VueTorrent/issues/3056)) ([5a9a6a7](https://github.com/VueTorrent/VueTorrent/commit/5a9a6a71b29cb8c731ea2a983c8bfa95c68dcca9))
-        * torrent file backup prefs ([#3063](https://github.com/VueTorrent/VueTorrent/issues/3063)) ([eb6c231](https://github.com/VueTorrent/VueTorrent/commit/eb6c2317e76415acf25cd4b6c23fc2f06a98d899))
+        * preview supports .torrent ([#3084](https://github.com/VueTorrent/VueTorrent/issues/3084)) ([340b09a](https://github.com/VueTorrent/VueTorrent/commit/340b09a30d33801113bc82fc8a246a71898b8ea9))
+        * support category share limits ([#3092](https://github.com/VueTorrent/VueTorrent/issues/3092)) ([8233257](https://github.com/VueTorrent/VueTorrent/commit/8233257168ab30940e605abe9c30df4ebcd41e7b))
+        * torrent error detail ([#3075](https://github.com/VueTorrent/VueTorrent/issues/3075)) ([a011dcb](https://github.com/VueTorrent/VueTorrent/commit/a011dcbb149a1d67e30e0dfb119ba4971f38801e))
+        * warning on unsaved preferences ([#3083](https://github.com/VueTorrent/VueTorrent/issues/3083)) ([587f46b](https://github.com/VueTorrent/VueTorrent/commit/587f46bca3f8316d06bcfe5aca98abd2ef3a135d))
 
 
         ### Bug Fixes
 
-        * **a11y:** make dashboard controls accessible ([#2984](https://github.com/VueTorrent/VueTorrent/issues/2984)) ([27fae6b](https://github.com/VueTorrent/VueTorrent/commit/27fae6bd461f400b18059aca9397969927d9909c))
-        * **i18n:** move locale loading out of the generated locales/index.ts ([635e258](https://github.com/VueTorrent/VueTorrent/commit/635e2585f0b2fc86df02cf4e3f69a6a1144c710f))
-        * **pwa:** keep standalone content below iOS status bar ([#3053](https://github.com/VueTorrent/VueTorrent/issues/3053)) ([73a8831](https://github.com/VueTorrent/VueTorrent/commit/73a8831bf9ca3209f2d3df8ecc05e1f1b5406beb))
-        * **Settings:** tolerate missing export_dir prefs on qBittorrent 5.3 ([#3062](https://github.com/VueTorrent/VueTorrent/issues/3062)) ([bf423fe](https://github.com/VueTorrent/VueTorrent/commit/bf423fef3c4755838b5a08494e543173a630a7be))
-        * **stats:** display average_time_queue in microseconds ([#3057](https://github.com/VueTorrent/VueTorrent/issues/3057)) ([2ea35ab](https://github.com/VueTorrent/VueTorrent/commit/2ea35abdb7145580d42682e6477da97c5d796653))
-        * support for "seed mode" (qbit 5.3) ([#3067](https://github.com/VueTorrent/VueTorrent/issues/3067)) ([f2f5ec0](https://github.com/VueTorrent/VueTorrent/commit/f2f5ec05da60b24c106bd5f6f645d7ba289665fa))
+        * ignore benign ResizeObserver loop notifications in the global error handler ([#3070](https://github.com/VueTorrent/VueTorrent/issues/3070)) ([e3b6bed](https://github.com/VueTorrent/VueTorrent/commit/e3b6bed413187867bbcb0039d9aa9e12a6f9ff41))
 
 
         ### Improvements
 
-        * faster polling and cold load, iPhone safe-area and phone layout fixes ([#3068](https://github.com/VueTorrent/VueTorrent/issues/3068)) ([7b064ed](https://github.com/VueTorrent/VueTorrent/commit/7b064ed2676e923ec63b320884cacd3803ac00ad))
-        * improve `ServerPathField` ([#3039](https://github.com/VueTorrent/VueTorrent/issues/3039)) ([dc9d02b](https://github.com/VueTorrent/VueTorrent/commit/dc9d02be9dae5c743baee04c82f6a583d65f8130))
-packaged_at: 2026-12-21T06:41:21.915629217Z
+        * torrent preview reuses file tree from torrent content ([#3077](https://github.com/VueTorrent/VueTorrent/issues/3077)) ([9e7a0bb](https://github.com/VueTorrent/VueTorrent/commit/9e7a0bb035f39d96e8b3e9200e6bad6bc2503755))
+packaged_at: 2026-12-22T09:23:19.908320206Z
 reviews:
     - id: 25658
       source:
@@ -72,7 +64,8 @@ reviews:
       fingerprint: sha256:12f4375fb6aae231f78daf81af16868dfa1f381e41028974676af77ebf0981d0
       application_version: 4.6.3
       lpk_sha256: df03bb8243b83e5f6382302e81f9e2d9af95076f3eff9e79d5054b131af768c5
-      status: waiting
+      status: rejected
+      reason: 更新后使用之前的密码无法登录
       created_at: 2026-12-21T06:41:42.28Z
       submitted_at: 2026-12-21T06:41:42.413005077Z
-      checked_at: 2026-12-21T06:41:42.413005498Z
+      checked_at: 2026-12-22T09:22:01.333101046Z

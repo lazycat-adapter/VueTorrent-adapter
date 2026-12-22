@@ -55,8 +55,8 @@ services:
       - TZ=Asia/Shanghai
       - UMASK_SET=022
       - WEBUI_PORT=8080
-    # upstream: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.3-12f4375fb6aa@sha256:f9ab4d7493f592b70cbfe53462c8bd978ef4afa5350d45fcc4776d70af60ab45
-    image: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:fa39e1e08b996cb4
+    # upstream: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.4-f9be31570109@sha256:42f3e105ced4c181a5f8b2a0378aa1ed00c52f62431551a6cb9ed2140dfcc2b3
+    image: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:e67a05f5ce36bb8f
     user: "0:0"
 usage: |
   应用访问已由懒猫微服网关登录统一保护，并默认对容器内网反代网段启用免密白名单；从旧版升级时会自动平滑迁移 /lzcapp/var/config/qBittorrent.conf（保留原用户名与密码）及 /lzcapp/var/data 中的旧种子数据。
