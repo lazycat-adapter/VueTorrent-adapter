@@ -6,7 +6,7 @@ source:
     revision: 355eafaa888d8bc88cb3da38079c4f6cfd9bfe5b
     tag: v2.40.0
 fingerprint: sha256:f9be3157010964ba2e48b478771bd8153adfaa1c724ccb78b84b7e6281ff5703
-status: packaged
+status: submitted
 images:
     - id: web
       source_ref: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.4-f9be31570109@sha256:42f3e105ced4c181a5f8b2a0378aa1ed00c52f62431551a6cb9ed2140dfcc2b3
@@ -69,3 +69,17 @@ reviews:
       created_at: 2026-12-21T06:41:42.28Z
       submitted_at: 2026-12-21T06:41:42.413005077Z
       checked_at: 2026-12-22T09:22:01.333101046Z
+    - id: 25926
+      source:
+        kind: git
+        version: 2.40.0
+        ref: refs/tags/v2.40.0
+        revision: 355eafaa888d8bc88cb3da38079c4f6cfd9bfe5b
+        tag: v2.40.0
+      fingerprint: sha256:f9be3157010964ba2e48b478771bd8153adfaa1c724ccb78b84b7e6281ff5703
+      application_version: 4.6.4
+      lpk_sha256: 52c0d8ba0144c3c19b271607401092e93b3667603e6077d92a00714dd305787e
+      status: waiting
+      created_at: 2026-12-22T09:23:52.875Z
+      submitted_at: 2026-12-22T09:23:53.028142489Z
+      checked_at: 2026-12-22T09:23:53.028143135Z
