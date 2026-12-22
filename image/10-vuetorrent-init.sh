@@ -3,11 +3,40 @@ set -euo pipefail
 
 CONF_DIR="/config/qBittorrent"
 CONF_FILE="${CONF_DIR}/qBittorrent.conf"
+LEGACY_CONF="/config/qBittorrent.conf"
+LEGACY_CONF_MARK="${CONF_DIR}/.migrated-legacy-conf"
+LEGACY_DATA_DIR="/legacy-data"
+LEGACY_DATA_MARK="${CONF_DIR}/.migrated-legacy-data"
 
 mkdir -p "${CONF_DIR}"
-if [ ! -f "${CONF_FILE}" ] && [ -f /defaults/qBittorrent.conf ]; then
+
+# Migrate legacy 4.6.0-lzc1-1 config (mounted directly at /lzcapp/var/config) before INI patching.
+# s6 init-qbittorrent-config runs earlier and copies /defaults/qBittorrent.conf when missing, so
+# we must overwrite it once with the legacy config to preserve WebUI\Username & Password_PBKDF2.
+# Move /config/qBittorrent.conf aside afterwards so Qt QSettings never falls back to it.
+if [ -f "${LEGACY_CONF}" ]; then
+  if [ ! -f "${LEGACY_CONF_MARK}" ]; then
+    cp -fp "${LEGACY_CONF}" "${CONF_FILE}"
+    for legacy_file in categories.json watched_folders.json qBittorrent-data.conf; do
+      if [ -f "/config/${legacy_file}" ] && [ ! -f "${CONF_DIR}/${legacy_file}" ]; then
+        cp -an "/config/${legacy_file}" "${CONF_DIR}/${legacy_file}" 2>/dev/null || true
+      fi
+    done
+    touch "${LEGACY_CONF_MARK}"
+  fi
+  mv -f "${LEGACY_CONF}" "${LEGACY_CONF}.legacy.bak"
+elif [ ! -f "${CONF_FILE}" ] && [ -f /defaults/qBittorrent.conf ]; then
   cp /defaults/qBittorrent.conf "${CONF_FILE}"
 fi
+
+# Migrate legacy 4.6.0-lzc1-1 torrent/state data (/lzcapp/var/data -> /config/qBittorrent).
+if [ -d "${LEGACY_DATA_DIR}" ] && [ ! -f "${LEGACY_DATA_MARK}" ]; then
+  if [ -n "$(find "${LEGACY_DATA_DIR}" -mindepth 1 -maxdepth 1 2>/dev/null)" ]; then
+    cp -rn "${LEGACY_DATA_DIR}/." "${CONF_DIR}/" 2>/dev/null || true
+  fi
+  touch "${LEGACY_DATA_MARK}"
+fi
+
 mkdir -p /downloads/incomplete 2>/dev/null || true
 
 /usr/bin/python3 - "${CONF_FILE}" <<'PY'
@@ -72,7 +101,8 @@ def get_val(sec_name: str, key: str) -> str:
                         return v.strip()
     return ""
 
-proxy_whitelist = "127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, ::1/128, fc00::/7, fe80::/10"
+proxy_whitelist = "127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, ::1/128, fc00::/7, fe80::/10"
+webui_port = os.environ.get("WEBUI_PORT", "8080").strip() or "8080"
 
 if "WebUI" in section_names:
     webui_updates = {
@@ -82,6 +112,7 @@ if "WebUI" in section_names:
         "AuthSubnetWhitelistEnabled": "true",
         "HostHeaderValidation": "false",
         "LocalHostAuth": "false",
+        "Port": webui_port,
         "RootFolder": "/vuetorrent",
         "ServerDomains": "*",
     }
@@ -105,6 +136,7 @@ else:
         "WebUI\\AuthSubnetWhitelistEnabled": "true",
         "WebUI\\HostHeaderValidation": "false",
         "WebUI\\LocalHostAuth": "false",
+        "WebUI\\Port": webui_port,
         "WebUI\\RootFolder": "/vuetorrent",
         "WebUI\\ServerDomains": "*",
     }
