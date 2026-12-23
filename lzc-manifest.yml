@@ -8,7 +8,8 @@ application:
     - /=http://bt.cloud.lazycat.app.vuetorrent.lzcapp:3044
 services:
   bt:
-    image: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:placeholder
+    # upstream: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.5-688542c9506a@sha256:cb7f77bc8f3d10dd040b77556134685163735c182ccdaa1894f937e040636d4d
+    image: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:90c7de8953551e00
     binds:
       - /lzcapp/cache:/root/.cache/qBittorrent
       - /lzcapp/var/config:/root/.config/qBittorrent/

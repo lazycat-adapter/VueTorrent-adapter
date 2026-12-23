@@ -5,19 +5,20 @@ source:
     ref: refs/tags/v2.40.0
     revision: 355eafaa888d8bc88cb3da38079c4f6cfd9bfe5b
     tag: v2.40.0
-fingerprint: sha256:f9be3157010964ba2e48b478771bd8153adfaa1c724ccb78b84b7e6281ff5703
-status: submitted
+    application_version: 4.40.0
+fingerprint: sha256:688542c9506a7284d95521b5c0826567c75d0058a1a53603854ae0a7cea0e54b
+status: packaged
 images:
-    - id: web
-      source_ref: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.4-f9be31570109@sha256:42f3e105ced4c181a5f8b2a0378aa1ed00c52f62431551a6cb9ed2140dfcc2b3
-      source_digest: sha256:42f3e105ced4c181a5f8b2a0378aa1ed00c52f62431551a6cb9ed2140dfcc2b3
-      runtime_ref: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:e67a05f5ce36bb8f
+    - id: bt
+      source_ref: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.5-688542c9506a@sha256:cb7f77bc8f3d10dd040b77556134685163735c182ccdaa1894f937e040636d4d
+      source_digest: sha256:cb7f77bc8f3d10dd040b77556134685163735c182ccdaa1894f937e040636d4d
+      runtime_ref: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:90c7de8953551e00
 application:
     package: cloud.lazycat.app.vuetorrent
-    version: 4.6.4
-    lpk_sha256: 52c0d8ba0144c3c19b271607401092e93b3667603e6077d92a00714dd305787e
+    version: 4.6.5
+    lpk_sha256: 1d9f71af05f2f593586e00c6ae258b2b4675ec82b459ba2b69b1c84c46dff008
     changelog: |-
-        Upstream 4.6.4
+        Upstream 4.6.5
         ## [2.40.0](https://github.com/VueTorrent/VueTorrent/compare/v2.39.0...v2.40.0) (2026-12-21)
 
 
@@ -37,7 +38,7 @@ application:
         ### Improvements
 
         * torrent preview reuses file tree from torrent content ([#3077](https://github.com/VueTorrent/VueTorrent/issues/3077)) ([9e7a0bb](https://github.com/VueTorrent/VueTorrent/commit/9e7a0bb035f39d96e8b3e9200e6bad6bc2503755))
-packaged_at: 2026-12-22T09:23:19.908320206Z
+packaged_at: 2026-12-23T07:46:06.129305259Z
 reviews:
     - id: 25658
       source:
@@ -79,7 +80,8 @@ reviews:
       fingerprint: sha256:f9be3157010964ba2e48b478771bd8153adfaa1c724ccb78b84b7e6281ff5703
       application_version: 4.6.4
       lpk_sha256: 52c0d8ba0144c3c19b271607401092e93b3667603e6077d92a00714dd305787e
-      status: waiting
+      status: rejected
+      reason: manifets挂载目录和初始路径不同，会导致之前的下载记录源文件找不到
       created_at: 2026-12-22T09:23:52.875Z
       submitted_at: 2026-12-22T09:23:53.028142489Z
-      checked_at: 2026-12-22T09:23:53.028143135Z
+      checked_at: 2026-12-23T07:44:07.403910582Z
