@@ -1,5 +1,5 @@
 name: Update application for LazyCat
-run-name: ${{ (github.event_name == 'push' || (github.event_name == 'schedule' && vars.LAZYCAT_AUTO_PUBLISH == 'false') || (github.event_name == 'workflow_dispatch' && inputs.dry-run)) && 'LazyCat [check only]' || 'LazyCat [build and submit]' }}
+run-name: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry-run)) && 'LazyCat [check only]' || 'LazyCat [build only]' }}
 on:
   push:
     paths:
@@ -13,13 +13,10 @@ on:
       - image/**
       - scripts/**
       - tests/**
-  schedule:
-    # 03:17 UTC = 11:17 Asia/Shanghai. Scheduling may be delayed.
-    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       dry-run:
-        description: Check only; uncheck to copy images, build the LPK and submit review.
+        description: Check only; uncheck to copy images and build the LPK (official store review submission is disabled).
         type: boolean
         default: true
       retry-rejected:
@@ -47,7 +44,7 @@ jobs:
       toolchains: docker
       login-ghcr: true
       runner: ubuntu-24.04
-      dry-run: ${{ github.event_name == 'push' || (github.event_name == 'schedule' && vars.LAZYCAT_AUTO_PUBLISH == 'false') || (github.event_name == 'workflow_dispatch' && inputs.dry-run) }}
+      dry-run: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry-run) }}
       retry-rejected: ${{ github.event_name == 'workflow_dispatch' && inputs.retry-rejected || false }}
       force-rebuild: ${{ github.event_name == 'workflow_dispatch' && inputs.force-rebuild || false }}
     secrets: inherit

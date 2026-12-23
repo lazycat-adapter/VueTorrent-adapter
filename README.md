@@ -8,6 +8,6 @@
 
 镜像 embed:web@sha256:eb47702378b9d5c060b5a0cc5a647d4579dde6979bb83697cf2c08d6121a5265
 
-发布策略：接入 `lazycat-action` 自动检查上游更新、构建 `.lpk` 并按配置提交商店审核（`.github/workflows/update.yml`）。
+发布策略：已关闭自动提交商店审核与定时检查（目前由其他同事维护商店更新），仅保留手动检查与 `.lpk` 构建能力（`.github/workflows/update.yml`）。
 
 本地构建命令为 `lzc-cli project build`。

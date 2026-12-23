@@ -44,7 +44,7 @@ stores:
             - en
         continue_if_newer_version: true
         create_if_missing: false
-        enabled: true
+        enabled: false
         retry:
             enabled: true
             initial_delay: 2s
