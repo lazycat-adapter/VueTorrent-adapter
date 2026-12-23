@@ -1,18 +1,22 @@
-author: VueTorrent
-description: qBittorrent 的现代化 Web 管理界面。
-homepage: https://github.com/VueTorrent/VueTorrent
-license: GPL-3.0
-locales:
-  en-US:
-    description: A sleek web interface for qBittorrent.
-    name: VueTorrent
-  zh-CN:
-    description: qBittorrent 的现代化 Web 管理界面。
-    name: VueTorrent
-min_os_version: 1.5.0
-name: VueTorrent
 package: cloud.lazycat.app.vuetorrent
+version: 4.6.4
+name: VueTorrent
+description: 用 Vue.js 制作的 qBittorrent 最时尚的 WEBUI
+author: WDaan
+license: GPL-3.0
+homepage: https://github.com/VueTorrent/VueTorrent
+min_os_version: 1.5.0
+locales:
+  zh-CN:
+    name: VueTorrent
+    description: 用 Vue.js 制作的 qBittorrent 最时尚的 WEBUI
+  en-US:
+    name: VueTorrent
+    description: The sleekest looking WebUI for qBittorrent made with Vue.js!
 permissions:
   required:
-    - document.private
-version: 4.6.4
+    - net.internet
+    - document.read
+    - document.write
+  optional:
+    - net.lan

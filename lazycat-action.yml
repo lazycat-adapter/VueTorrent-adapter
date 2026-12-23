@@ -1,5 +1,6 @@
 build:
     prepare:
+        context: image
         command: |-
             set -eu
             dockerfile="$LAZYCAT_SOURCE_DIR/Dockerfile"
@@ -17,8 +18,8 @@ changelog:
 images:
     - delivery:
         mode: lazycat
-      id: web
-      service: web
+      id: bt
+      service: bt
       target: service
 project:
     build_config: cloner-metadata.yml
@@ -31,6 +32,7 @@ source:
     select:
         channel: stable
         exclude_regex: (?i)(alpha|beta|rc|dev|preview|canary|nightly)
+        major_offset: 2
         strategy: semver-tag
         tag_regex: ^v?[0-9]+[.][0-9]+[.][0-9]+$
     url: https://github.com/VueTorrent/VueTorrent

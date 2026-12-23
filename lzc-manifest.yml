@@ -1,63 +1,18 @@
 application:
+  subdomain: vuetorrent
+  multi_instance: true
   background_task: true
   health_check:
-    test_url: http://web:8080/
-  injects:
-    - auth_required: true
-      do:
-        - src: file:///lzcapp/pkg/content/lazycat-injects/file-bridge.js
-      id: lazycat-file-bridge
-      "on": request
-      when:
-        - /__lazycat_file_bridge/*
-    - auth_required: true
-      do:
-        - src: file:///lzcapp/pkg/content/lazycat-injects/file-chooser-csp-relax.js
-      id: open-save-chooser-csp-relax
-      "on": response
-      when:
-        - /*
-    - auth_required: true
-      do:
-        - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
-      id: open-save-chooser
-      "on": browser
-      unless:
-        - /api/*
-        - /_lzc/*
-        - /__lazycat_file_bridge/*
-      when:
-        - /*
-    - auth_required: true
-      do:
-        - src: file:///lzcapp/pkg/content/lazycat-injects/file-chooser-modal-guard.js
-      id: open-save-chooser-modal-guard
-      "on": browser
-      unless:
-        - /api/*
-        - /_lzc/*
-        - /__lazycat_file_bridge/*
-      when:
-        - /*
-  multi_instance: true
+    test_url: http://bt:3044/
   routes:
-    - /=http://web:8080
-  subdomain: vuetorrent
+    - /=http://bt.cloud.lazycat.app.vuetorrent.lzcapp:3044
 services:
-  web:
+  bt:
+    image: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:placeholder
     binds:
-      - /lzcapp/var/config:/config
-      - /lzcapp/var/data:/legacy-data
-      - /lzcapp/documents/{{ .S.DeployUID }}/Downloads:/downloads
-    environment:
-      - PUID=0
-      - PGID=0
-      - TZ=Asia/Shanghai
-      - UMASK_SET=022
-      - WEBUI_PORT=8080
-    # upstream: ghcr.io/lazycat-adapter/vue-torrent-adapter:4.6.4-f9be31570109@sha256:42f3e105ced4c181a5f8b2a0378aa1ed00c52f62431551a6cb9ed2140dfcc2b3
-    image: registry.lazycat.cloud/peter/lazycat-adapter/vue-torrent-adapter:e67a05f5ce36bb8f
-    user: "0:0"
-usage: |
-  应用访问已由懒猫微服网关登录统一保护，并默认对容器内网反代网段启用免密白名单；从旧版升级时会自动平滑迁移 /lzcapp/var/config/qBittorrent.conf（保留原用户名与密码）及 /lzcapp/var/data 中的旧种子数据。
-  配置数据保存在 /lzcapp/var/config；下载文件直接保存到当前用户的懒猫网盘 Downloads 目录（/lzcapp/documents/<用户>/Downloads）。
+      - /lzcapp/cache:/root/.cache/qBittorrent
+      - /lzcapp/var/config:/root/.config/qBittorrent/
+      - /lzcapp/var/data:/root/.local/share/data/qBittorrent/
+      - /lzcapp/run/mnt/home/下载:/root/Downloads/
+ext_config:
+  enable_document_access: true

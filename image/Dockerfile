@@ -5,6 +5,12 @@ RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm inst
 COPY . .
 RUN npm run build
 
-FROM linuxserver/qbittorrent@sha256:28815c59056685ecaa8a5daa56c632912093f834268f29763bb51c48600167fc
+FROM alpine:3.25
+RUN apk add --no-cache qbittorrent-nox
 COPY --from=vuetorrent-builder --chmod=555 /src/vuetorrent /vuetorrent
-COPY --chmod=755 .cloner-image/10-vuetorrent-init.sh /custom-cont-init.d/10-vuetorrent-init.sh
+COPY --chmod=644 .cloner-image/qBittorrent.conf /qBittorrent.conf
+COPY --chmod=755 .cloner-image/entrypoint.sh /entrypoint.sh
+ENV HOME=/root USER=root
+VOLUME ["/root/.config/qBittorrent", "/root/.local/share/data/qBittorrent", "/root/Downloads"]
+EXPOSE 3044
+ENTRYPOINT ["/entrypoint.sh"]
